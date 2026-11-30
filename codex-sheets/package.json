@@ -1,0 +1,30 @@
+{
+  "name": "obsidian-sheets-preview",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Create and edit spreadsheets in Obsidian, import Excel workbooks, and preview Apple Numbers files.",
+  "scripts": {
+    "build": "node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@univerjs/engine-render": "1.6.1",
+    "@univerjs/preset-sheets-core": "1.6.1",
+    "@univerjs/preset-sheets-drawing": "1.6.1",
+    "@univerjs/presets": "1.6.1",
+    "@univerjs/themes": "1.6.1",
+    "jszip": "^3.10.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.5.8",
+    "typescript": "^5.3.3"
+  }
+}

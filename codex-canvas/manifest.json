@@ -1,0 +1,8 @@
+{
+  "id": "canvas-arrows-preview",
+  "name": "Canvas Preview",
+  "version": "0.2.2",
+  "minAppVersion": "1.12.7",
+  "description": "Round Canvas connections and open a notes and images panel for each card.",
+  "isDesktopOnly": false
+}
