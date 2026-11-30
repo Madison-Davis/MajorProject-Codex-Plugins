@@ -1,6 +1,6 @@
 {
-  "id": "obsidian-sheets-preview",
-  "name": "Obsidian Sheets Preview",
+  "id": "codex-sheets",
+  "name": "codex-sheets",
   "version": "0.1.1",
   "minAppVersion": "1.5.0",
   "description": "Create and edit spreadsheets in Obsidian, import Excel workbooks, and preview Apple Numbers documents.",

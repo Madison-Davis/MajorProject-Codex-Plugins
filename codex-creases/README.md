@@ -1,4 +1,4 @@
-# Creases Preview
+# codex-creases
 
 Automatically folds Markdown headings when a note opens.
 
@@ -10,4 +10,4 @@ Works in Live Preview, Source mode, and Reading View on desktop and mobile. The 
 
 ## Development
 
-Run `npm install`, `npm run typecheck`, and `npm run build`. Copy `main.js` and `manifest.json` into the vault's `.obsidian/plugins/creases-preview/` folder, then enable Creases Preview in Community plugins.
+Run `npm install`, `npm run typecheck`, and `npm run build`. Copy `main.js` and `manifest.json` into the vault's `.obsidian/plugins/codex-creases/` folder, then enable codex-creases in Community plugins.

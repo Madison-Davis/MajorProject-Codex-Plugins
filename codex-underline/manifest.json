@@ -1,6 +1,6 @@
 {
-  "id": "underline-preview",
-  "name": "Underline Preview",
+  "id": "codex-underline",
+  "name": "codex-underline",
   "version": "0.1.0",
   "minAppVersion": "1.5.0",
   "description": "Underline or remove underlining from selected text in the iOS note editor.",

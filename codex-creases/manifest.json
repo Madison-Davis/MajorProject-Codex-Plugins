@@ -1,6 +1,6 @@
 {
-  "id": "creases-preview",
-  "name": "Creases Preview",
+  "id": "codex-creases",
+  "name": "codex-creases",
   "version": "0.1.0",
   "minAppVersion": "1.5.0",
   "description": "Set level-four and level-five heading folds when Markdown notes open.",

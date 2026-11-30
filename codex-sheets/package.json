@@ -1,5 +1,5 @@
 {
-  "name": "obsidian-sheets-preview",
+  "name": "codex-sheets",
   "version": "0.1.1",
   "private": true,
   "description": "Create and edit spreadsheets in Obsidian, import Excel workbooks, and preview Apple Numbers files.",

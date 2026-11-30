@@ -1,4 +1,4 @@
-# Obsidian Sheets Preview
+# codex-sheets
 
 Edit an Excel workbook in an embedded spreadsheet editor with formulas, multiple tabs, autosave, a dark neutral theme, and charcoal worksheet cells. The plugin also retains a visual preview for native Apple Numbers files.
 
@@ -22,7 +22,7 @@ Use the **Create Univer spreadsheet** command, the spreadsheet ribbon button, or
 
 ## Enter currency amounts
 
-Enter amounts such as `$1,234.50` or `-$234.50` directly in a cell. Sheets Preview stores them as numbers with currency formatting so formulas can use them. The same conversion applies to pasted amounts with a uniform font and to older saved cells containing those amounts.
+Enter amounts such as `$1,234.50` or `-$234.50` directly in a cell. codex-sheets stores them as numbers with currency formatting so formulas can use them. The same conversion applies to pasted amounts with a uniform font and to older saved cells containing those amounts.
 
 ## Open links in cells
 
@@ -65,4 +65,4 @@ This preview is a snapshot, not an editable sheet. Some Numbers documents do not
 - `npm run build` for a minified build
 - `npm run typecheck` to check the TypeScript source
 
-Copy `main.js`, `manifest.json`, and `styles.css` into the plugin's folder under `.obsidian/plugins/`. Include `src/fonts/OFL.txt` as `EB-Garamond-OFL.txt` alongside the bundled stylesheet.
+Copy `main.js`, `manifest.json`, and `styles.css` into `.obsidian/plugins/codex-sheets/`. Include `src/fonts/OFL.txt` as `EB-Garamond-OFL.txt` alongside the bundled stylesheet.

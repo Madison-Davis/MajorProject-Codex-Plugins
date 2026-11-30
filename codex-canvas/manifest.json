@@ -1,6 +1,6 @@
 {
-  "id": "canvas-arrows-preview",
-  "name": "Canvas Preview",
+  "id": "codex-canvas",
+  "name": "codex-canvas",
   "version": "0.2.2",
   "minAppVersion": "1.12.7",
   "description": "Round Canvas connections and open a notes and images panel for each card.",
