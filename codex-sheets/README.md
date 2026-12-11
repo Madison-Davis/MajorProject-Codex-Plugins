@@ -1,6 +1,6 @@
 # codex-sheets
 
-Edit an Excel workbook in an embedded spreadsheet editor with formulas, multiple tabs, autosave, a dark neutral theme, and charcoal worksheet cells. Worksheets open at 84% zoom with gridlines hidden; explicit borders can still be applied. On mobile, Obsidian's navigation bar is hidden while a spreadsheet file is open so it does not cover the worksheet tabs. The plugin also retains a visual preview for native Apple Numbers files.
+Edit an Excel workbook in an embedded spreadsheet editor with formulas, multiple tabs, autosave, a dark neutral theme, and charcoal worksheet cells. Worksheets open at 84% zoom with gridlines hidden; explicit borders can still be applied. On iPhone, worksheet tabs are placed at the bottom of the sheet editor, and Obsidian's navigation bar is hidden while a spreadsheet file is open. The plugin also retains a visual preview for native Apple Numbers files.
 
 ## Edit a Numbers workbook
 

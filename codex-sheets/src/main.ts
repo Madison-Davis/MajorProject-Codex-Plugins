@@ -4,6 +4,7 @@ import {
   Menu,
   Modal,
   Notice,
+  Platform,
   Plugin,
   Setting,
   TFile,
@@ -50,6 +51,40 @@ export default class ObsidianSheetsPreviewPlugin extends Plugin {
       (leaf) => new UniverFileView(leaf, palettes),
     );
     this.registerExtensions(["univer"], UNIVER_VIEW_TYPE);
+    const ownerDocument = this.app.workspace.containerEl.ownerDocument;
+    let mobileNavbar: HTMLElement | null = null;
+    let originalDisplay: { value: string; priority: string } | undefined;
+    const restoreMobileNavbar = () => {
+      if (!mobileNavbar || !originalDisplay) return;
+      if (originalDisplay.value) {
+        mobileNavbar.style.setProperty("display", originalDisplay.value, originalDisplay.priority);
+      } else {
+        mobileNavbar.style.removeProperty("display");
+      }
+      mobileNavbar = null;
+      originalDisplay = undefined;
+    };
+    const syncMobileNavbar = () => {
+      if (!Platform.isIosApp || !this.app.workspace.getActiveViewOfType(UniverFileView)) {
+        restoreMobileNavbar();
+        return;
+      }
+
+      const navbar = ownerDocument.querySelector<HTMLElement>(".mobile-navbar");
+      if (!navbar) return;
+      if (mobileNavbar !== navbar) {
+        restoreMobileNavbar();
+        mobileNavbar = navbar;
+        originalDisplay = {
+          value: navbar.style.getPropertyValue("display"),
+          priority: navbar.style.getPropertyPriority("display"),
+        };
+      }
+      navbar.style.setProperty("display", "none", "important");
+    };
+    this.registerEvent(this.app.workspace.on("active-leaf-change", syncMobileNavbar));
+    this.register(restoreMobileNavbar);
+    syncMobileNavbar();
     this.addCommand({
       id: "create-univer-spreadsheet",
       name: "Create Univer spreadsheet",

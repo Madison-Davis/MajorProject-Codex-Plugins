@@ -288,6 +288,20 @@
   background: var(--background-modifier-hover, #414141);
 }
 
+.sheet-editor-canvas.sheet-editor-ios [data-u-comp="app-layout"] > section > div > section:has(> header [role="tablist"]) {
+  grid-template-rows: minmax(0, 1fr) auto !important;
+}
+
+.sheet-editor-canvas.sheet-editor-ios [data-u-comp="app-layout"] > section > div > section:has(> header [role="tablist"]) > header {
+  grid-row: 2;
+  width: auto !important;
+}
+
+.sheet-editor-canvas.sheet-editor-ios [data-u-comp="app-layout"] > section > div > section:has(> header [role="tablist"]) > section {
+  grid-row: 1;
+  min-height: 0;
+}
+
 .sheet-editor-cell-link-address {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -326,8 +340,4 @@
   min-height: 1.4em;
   margin: 0;
   color: var(--text-error);
-}
-
-body:has(.sheet-editor-file-view) .mobile-navbar {
-  display: none !important;
 }

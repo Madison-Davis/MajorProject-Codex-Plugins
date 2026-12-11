@@ -247,6 +247,7 @@ export async function mountUniverEditor(
   container.empty();
   const shell = container.createDiv({ cls: "sheet-editor-shell" });
   const editor = shell.createDiv({ cls: "sheet-editor-canvas" });
+  if (Platform.isIosApp) editor.addClass("sheet-editor-ios");
   const status = shell.createEl("p", { text: initialStatus, cls: "sheet-editor-status" });
   const preset = UniverSheetsCorePreset({
     container: editor,
