@@ -1,7 +1,25 @@
+import { Text } from "@codemirror/state";
 import { EditorView, ViewPlugin } from "@codemirror/view";
 import type { ViewUpdate } from "@codemirror/view";
 import { Platform, Plugin, setIcon } from "obsidian";
+import type { Editor } from "obsidian";
 import { planUnderline } from "./underline";
+
+function toggleUnderlineSelection(editor: Editor): void {
+  const selected = editor.getSelection();
+  if (!selected) return;
+
+  const text = Text.of(selected.split("\n"));
+  const plan = planUnderline(text, 0, text.length);
+  if (!plan) return;
+
+  let replacement = selected;
+  for (let index = plan.changes.length - 1; index >= 0; index--) {
+    const change = plan.changes[index];
+    replacement = replacement.slice(0, change.from) + change.insert + replacement.slice(change.to);
+  }
+  editor.replaceSelection(replacement, "input.underline");
+}
 
 class UnderlinePopover {
   private readonly button: HTMLButtonElement;
@@ -114,6 +132,12 @@ class UnderlinePopover {
 
 export default class UnderlinePreview extends Plugin {
   onload(): void {
+    this.addCommand({
+      id: "toggle-underline",
+      name: "Toggle underline",
+      hotkeys: [{ modifiers: ["Mod"], key: "u" }],
+      editorCallback: (editor) => toggleUnderlineSelection(editor),
+    });
     if (Platform.isIosApp) this.registerEditorExtension(ViewPlugin.fromClass(UnderlinePopover));
   }
 }

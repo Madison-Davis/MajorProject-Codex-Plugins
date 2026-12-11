@@ -23,6 +23,7 @@ __export(main_exports, {
   default: () => UnderlinePreview
 });
 module.exports = __toCommonJS(main_exports);
+var import_state = require("@codemirror/state");
 var import_view = require("@codemirror/view");
 var import_obsidian = require("obsidian");
 
@@ -115,6 +116,19 @@ function planUnderline(doc, from, to) {
 }
 
 // src/main.ts
+function toggleUnderlineSelection(editor) {
+  const selected = editor.getSelection();
+  if (!selected) return;
+  const text = import_state.Text.of(selected.split("\n"));
+  const plan = planUnderline(text, 0, text.length);
+  if (!plan) return;
+  let replacement = selected;
+  for (let index = plan.changes.length - 1; index >= 0; index--) {
+    const change = plan.changes[index];
+    replacement = replacement.slice(0, change.from) + change.insert + replacement.slice(change.to);
+  }
+  editor.replaceSelection(replacement, "input.underline");
+}
 var UnderlinePopover = class {
   constructor(view) {
     this.view = view;
@@ -215,6 +229,12 @@ var UnderlinePopover = class {
 };
 var UnderlinePreview = class extends import_obsidian.Plugin {
   onload() {
+    this.addCommand({
+      id: "toggle-underline",
+      name: "Toggle underline",
+      hotkeys: [{ modifiers: ["Mod"], key: "u" }],
+      editorCallback: (editor) => toggleUnderlineSelection(editor)
+    });
     if (import_obsidian.Platform.isIosApp) this.registerEditorExtension(import_view.ViewPlugin.fromClass(UnderlinePopover));
   }
 };

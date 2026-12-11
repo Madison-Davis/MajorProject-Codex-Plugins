@@ -1,8 +1,14 @@
-import type { ChangeSpec, Text } from "@codemirror/state";
+import type { Text } from "@codemirror/state";
 
 interface Run {
   text: string;
   underlined: boolean;
+}
+
+interface UnderlineChange {
+  from: number;
+  to: number;
+  insert: string;
 }
 
 interface SelectedLine {
@@ -84,7 +90,7 @@ function getSelectedLine(text: string, lineStart: number, from: number, to: numb
   };
 }
 
-export function planUnderline(doc: Text, from: number, to: number): { remove: boolean; changes: ChangeSpec[] } | undefined {
+export function planUnderline(doc: Text, from: number, to: number): { remove: boolean; changes: UnderlineChange[] } | undefined {
   const lines: SelectedLine[] = [];
   const lastLine = doc.lineAt(to).number;
   for (let number = doc.lineAt(from).number; number <= lastLine; number++) {

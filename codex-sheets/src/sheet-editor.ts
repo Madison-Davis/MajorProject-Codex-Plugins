@@ -90,6 +90,7 @@ const darkCellFill = "#1C1C1C";
 const darkCellText = "#FFFFFF";
 const darkGridlineColor = "#555555";
 const darkHeaderFill = "#1B1B1B";
+const defaultZoomRatio = 0.84;
 const defaultCellFont = "EB Garamond";
 const selectionOperations = new Set([
   SetActivateCellEditOperation.id,
@@ -297,6 +298,8 @@ export async function mountUniverEditor(
       cellData: cells,
       defaultStyle: darkCellStyle,
       gridlinesColor: darkGridlineColor,
+      showGridlines: 0,
+      zoomRatio: defaultZoomRatio,
     };
   }
   const themedWorkbookData: IWorkbookData = {
@@ -371,6 +374,8 @@ export async function mountUniverEditor(
     const { sheet } = params as IInsertSheetMutationParams;
     sheet.defaultStyle ??= darkCellStyle;
     sheet.gridlinesColor ??= darkGridlineColor;
+    sheet.showGridlines = 0;
+    sheet.zoomRatio = defaultZoomRatio;
   });
   const commandListener = workbook.onCommandExecuted(({ id }) => {
     if (!selectionOperations.has(id)) scheduleSave();
@@ -428,7 +433,7 @@ export function createEmptyWorkbook(name: string): IWorkbookData {
     freeze: { xSplit: 0, ySplit: 0, startRow: 0, startColumn: 0 },
     rowCount: 1000,
     columnCount: 26,
-    zoomRatio: 1,
+    zoomRatio: defaultZoomRatio,
     scrollTop: 0,
     scrollLeft: 0,
     defaultColumnWidth: 100,
@@ -439,7 +444,7 @@ export function createEmptyWorkbook(name: string): IWorkbookData {
     columnData: [],
     rowHeader: { width: 46 },
     columnHeader: { height: 20 },
-    showGridlines: 1,
+    showGridlines: 0,
     rightToLeft: 0,
   };
   return {
@@ -582,7 +587,7 @@ async function importExcelWorkbook(
       freeze: { xSplit: 0, ySplit: 0, startRow: 0, startColumn: 0 },
       rowCount: maxRow + 1,
       columnCount: maxColumn + 1,
-      zoomRatio: 1,
+      zoomRatio: defaultZoomRatio,
       scrollTop: 0,
       scrollLeft: 0,
       defaultColumnWidth: 100,
@@ -593,7 +598,7 @@ async function importExcelWorkbook(
       columnData: [],
       rowHeader: { width: 46 },
       columnHeader: { height: 20 },
-      showGridlines: 1,
+      showGridlines: 0,
       rightToLeft: 0,
     };
     sheets[id] = sheet;
