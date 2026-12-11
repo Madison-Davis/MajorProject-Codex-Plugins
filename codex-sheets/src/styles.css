@@ -328,6 +328,6 @@
   color: var(--text-error);
 }
 
-.is-mobile:has(.workspace-leaf.mod-active .sheet-editor-file-view) .mobile-navbar {
+body:has(.sheet-editor-file-view) .mobile-navbar {
   display: none !important;
 }
