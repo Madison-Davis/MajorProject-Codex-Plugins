@@ -89,6 +89,33 @@
   color-scheme: dark;
 }
 
+.sheet-editor-search-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #484848;
+  background: #282828;
+  color: #fff;
+}
+
+.sheet-editor-search-input {
+  min-width: 10rem;
+  flex: 1;
+}
+
+.sheet-editor-search-status {
+  min-width: 5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sheet-editor-search-btn {
+  flex: none;
+}
+
 .sheet-editor-canvas [data-u-comp="headerbar"],
 .sheet-editor-canvas [data-u-comp="ribbon-header-menu"] > [class~="dark:!univer-bg-gray-900"],
 .sheet-editor-canvas [data-u-comp="ribbon-grid-toolbar"],

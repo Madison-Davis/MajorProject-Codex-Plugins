@@ -25,6 +25,7 @@ import {
 } from "@univerjs/presets";
 import type {
   ICellData,
+  IRange,
   IUnitRange,
   IWorkbookData,
   IWorksheetData,
@@ -246,6 +247,30 @@ export async function mountUniverEditor(
 
   container.empty();
   const shell = container.createDiv({ cls: "sheet-editor-shell" });
+
+  const searchToolbar = shell.createDiv({ cls: "sheet-editor-search-toolbar" });
+  const searchInput = searchToolbar.createEl("input", {
+    type: "text",
+    placeholder: "Search in sheet...",
+    cls: "sheet-editor-search-input",
+  });
+  const searchStatus = searchToolbar.createEl("span", {
+    cls: "sheet-editor-search-status",
+  });
+  const searchPrevious = searchToolbar.createEl("button", {
+    text: "Previous",
+    cls: "sheet-editor-search-btn",
+  });
+  const searchNext = searchToolbar.createEl("button", {
+    text: "Next",
+    cls: "sheet-editor-search-btn",
+  });
+  const searchClear = searchToolbar.createEl("button", {
+    text: "Close",
+    cls: "sheet-editor-search-btn",
+  });
+  searchToolbar.hide();
+
   const editor = shell.createDiv({ cls: "sheet-editor-canvas" });
   if (Platform.isIosApp) editor.addClass("sheet-editor-ios");
   const status = shell.createEl("p", { text: initialStatus, cls: "sheet-editor-status" });
@@ -309,6 +334,107 @@ export async function mountUniverEditor(
     sheets: themedSheets,
   };
   const workbook = univerAPI.createWorkbook(themedWorkbookData);
+
+  let searchMatches: IRange[] = [];
+  let activeSearchIndex = -1;
+
+  const selectSearchMatch = (index: number): void => {
+    if (!searchMatches.length) return;
+    activeSearchIndex = (index + searchMatches.length) % searchMatches.length;
+    const activeSheet = workbook.getActiveSheet();
+    activeSheet.setActiveRange(activeSheet.getRange(searchMatches[activeSearchIndex]));
+    searchStatus.setText(`${activeSearchIndex + 1} / ${searchMatches.length}`);
+  };
+
+  const runSearch = (): void => {
+    const term = searchInput.value.trim().toLocaleLowerCase();
+    searchMatches = [];
+    activeSearchIndex = -1;
+
+    if (!term) {
+      searchStatus.setText("");
+      return;
+    }
+
+    const activeSheet = workbook.getActiveSheet();
+    const dataRange = activeSheet.getDataRange();
+    const dataBounds = dataRange.getRange();
+    const displayValues = dataRange.getDisplayValues();
+
+    for (let rowOffset = 0; rowOffset < displayValues.length; rowOffset++) {
+      const row = displayValues[rowOffset];
+      for (let columnOffset = 0; columnOffset < row.length; columnOffset++) {
+        if (row[columnOffset]?.toLocaleLowerCase().includes(term)) {
+          searchMatches.push({
+            startRow: dataBounds.startRow + rowOffset,
+            startColumn: dataBounds.startColumn + columnOffset,
+            endRow: dataBounds.startRow + rowOffset,
+            endColumn: dataBounds.startColumn + columnOffset,
+          });
+        }
+      }
+    }
+
+    if (searchMatches.length) {
+      selectSearchMatch(0);
+    } else {
+      searchStatus.setText("No matches");
+    }
+  };
+
+  const openSearch = (): void => {
+    searchToolbar.show();
+    searchInput.focus();
+    searchInput.select();
+  };
+
+  const closeSearch = (): void => {
+    searchToolbar.hide();
+    searchInput.value = "";
+    searchMatches = [];
+    activeSearchIndex = -1;
+    searchStatus.setText("");
+  };
+
+  const handleSheetSearchKeyDown = (event: KeyboardEvent): void => {
+    const target = event.target;
+    if (!container.contains(target as Node) && !shell.contains(ownerDocument.activeElement)) return;
+
+    if ((event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase() === "f") {
+      event.preventDefault();
+      openSearch();
+      return;
+    }
+
+    if ((event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase() === "g" && searchMatches.length) {
+      event.preventDefault();
+      selectSearchMatch(activeSearchIndex + (event.shiftKey ? -1 : 1));
+      return;
+    }
+
+    if (event.key === "Escape" && searchToolbar.style.display !== "none") {
+      event.preventDefault();
+      closeSearch();
+    }
+  };
+
+  const handleSearchInput = (): void => runSearch();
+  const handleSearchPrevious = (): void => selectSearchMatch(activeSearchIndex - 1);
+  const handleSearchNext = (): void => selectSearchMatch(activeSearchIndex + 1);
+  const handleSearchClear = (): void => closeSearch();
+  const handleSearchEnter = (event: KeyboardEvent): void => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    selectSearchMatch(activeSearchIndex + (event.shiftKey ? -1 : 1));
+  };
+
+  searchInput.addEventListener("input", handleSearchInput);
+  searchPrevious.addEventListener("click", handleSearchPrevious);
+  searchNext.addEventListener("click", handleSearchNext);
+  searchClear.addEventListener("click", handleSearchClear);
+  searchInput.addEventListener("keydown", handleSearchEnter);
+  ownerDocument.addEventListener("keydown", handleSheetSearchKeyDown);
+
   const injector = univer.__getInjector();
   const currencyInput = registerCurrencyInput(injector);
   const cellImages = registerCellImagePaste(univerAPI, injector);
@@ -380,6 +506,9 @@ export async function mountUniverEditor(
   });
   const commandListener = workbook.onCommandExecuted(({ id }) => {
     if (!selectionOperations.has(id)) scheduleSave();
+    if (id === SetWorksheetActiveOperation.id && searchInput.value) {
+      runSearch();
+    }
   });
   const colorMenus = registerSavedColorMenus(injector, palettes);
   const bordersMenu = registerBordersMenu(injector, palettes, async (preset, scope, format) => {
@@ -405,6 +534,12 @@ export async function mountUniverEditor(
   }
   return async () => {
     isDisposed = true;
+    ownerDocument.removeEventListener("keydown", handleSheetSearchKeyDown);
+    searchInput.removeEventListener("input", handleSearchInput);
+    searchInput.removeEventListener("keydown", handleSearchEnter);
+    searchPrevious.removeEventListener("click", handleSearchPrevious);
+    searchNext.removeEventListener("click", handleSearchNext);
+    searchClear.removeEventListener("click", handleSearchClear);
     ownerDocument.removeEventListener("pointerdown", dismissCopyOutline, true);
     pasteListener.dispose();
     currencyInput.dispose();
